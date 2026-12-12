@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-paper-timing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paper timing by Amer Karim: split an exam paper's minutes across its questions by marks, with a running clock for each question and a check of where you stand",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
