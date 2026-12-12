@@ -23,7 +23,8 @@ table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
 th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
 td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
 .err{color:var(--warn);font-weight:600}
-.big{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#f0f7fb;border-radius:8px;padding:10px;margin-top:10px;font-size:1rem}
+.big{font-family:ui-monospace,Menlo,Consolas,monospace;direction:rtl;text-align:center;background:#f0f7fb;border-radius:8px;padding:10px;margin-top:10px;font-size:1rem}
+.big .ltr{display:inline-block;direction:ltr;unicode-bidi:isolate}
 footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
 </style>
 <header>
@@ -84,8 +85,11 @@ function runPlan(){
         ' → '+PaperTiming.asClock(r.endSeconds)+'</td></tr>';
     }).join('');
     document.getElementById('pout').innerHTML='<table><tr><th>السؤال</th><th>الدرجة</th><th>الزمن</th><th>من → إلى</th></tr>'+
-      rows+'</table><div class="big">دقيقة لكل درجة = '+PaperTiming.asClock(plan.secondsPerMark)+
-      ' · مجموع الدرجات '+plan.totalMarks+' · المجموع الموزع '+PaperTiming.asClock(plan.totalScheduled)+'</div>';
+      rows+'</table><table>'+
+      '<tr><th>الزمن لكل درجة</th><td class="num">'+PaperTiming.asClock(plan.secondsPerMark)+'</td></tr>'+
+      '<tr><th>مجموع الدرجات</th><td class="num">'+plan.totalMarks+'</td></tr>'+
+      '<tr><th>الزمن الموزع</th><td class="num">'+PaperTiming.asClock(plan.totalScheduled)+'</td></tr>'+
+      '</table>';
   }catch(e){fail('pout',e);}
 }
 
@@ -100,7 +104,7 @@ function runCheck(){
       '<tr><th>المخطط (ثانية)</th><td class="num">'+c.planned+'</td></tr>'+
       '<tr><th>الفعلي (ثانية)</th><td class="num">'+c.actual+'</td></tr>'+
       '<tr><th>الفرق (ثانية)</th><td class="num">'+c.difference+'</td></tr></table>'+
-      '<div class="big">'+c.verdict+'</div>';
+      '<div class="big">'+c.verdict+' <span class="ltr">('+(c.difference>=0?'+':'')+c.difference+' s)</span></div>';
   }catch(e){fail('cout',e);}
 }
 </script>
